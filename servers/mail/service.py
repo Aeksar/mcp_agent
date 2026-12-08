@@ -124,8 +124,9 @@ class GmailService(MailService):
 if __name__ == "__main__":
     # ⚠️ Gmail требует пароль приложения (App Password)
     # Создаётся в https://myaccount.google.com/apppasswords
-
-    service = GmailService("skoshkidko1@gmail.com", "apof qrki dokb mpai")
+    from utils import load_config
+    cfg = load_config()
+    service = GmailService(cfg.EMAIL_ADDRESS, cfg.APP_PASSWORD)
 
     # Отправить письмо
     service.send_email("target@example.com", "Тест", "Привет! Это тестовое письмо 😊")
